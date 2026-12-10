@@ -1,27 +1,43 @@
-# Tipz.co Coming Soon Landing Page — v2.0
+# Tipz.co — Early-Access Landing Page
 
-This rebuild applies the approved Tipz.co **Refinement C** identity.
+A premium, one-screen **lead-capture** landing page for Tipz.co. Visitors request
+early access via a short form (name, email, interest). The page is deliberately
+minimal, dark, and on-brand, and is designed to fit a single screen with **no
+vertical scroll** on common desktop, laptop, and mobile viewports.
+
+## Going live: set `KIT_FORM_ID`
+
+Signups go to a Kit form. Near the top of the inline `<script>` in [`index.html`](index.html):
+
+```js
+const KIT_FORM_ID = "";
+```
+
+- **Empty (default):** review mode. The form checks the email, shows a short loading state, then
+  shows the thank-you **without sending anything**, so previews are safe.
+- **Set to a Kit form ID** (the number in the form's Kit URL, e.g. `app.kit.com/forms/1234567`):
+  live mode. Each signup is posted to that Kit form as `email_address` and `first_name`, plus the
+  custom fields `interest` and `interest_detail` (create both in Kit, or Kit drops them).
+  Kit's reply can't be read cross-origin, so confirm signups in Kit after the first live test.
+  If the Kit form uses double opt-in, new signups must click the confirmation email.
+
+Use a Tipz.co Kit form, not the HITH "Join the Community" form. This repo is served by GitHub Pages
+from `main` at `tipz.co`, so merging to `main` publishes. Set `KIT_FORM_ID` in the same reviewed PR.
 
 ## Brand implementation
-- Approved Tip / Diamond mark
-- Purple `#6C00FF`
-- Orange `#FF6A00`
-- Deep Neutral `#0F0B2D`
-- White `#FFFFFF`
-- Inter/system sans-serif typography
-- One-color Tipz.co lettering with orange period
-
-## Page intent
-A premium, deliberately minimal one-screen coming-soon page. It is designed to intrigue without over-explaining Tipz.co and to work without vertical scrolling on common desktop, tablet, and mobile viewports.
+- Approved Tip / Diamond mark from the brand files (`assets/mark-dark-1024.png`), never redrawn, no drop-shadow
+- Purple `#6C00FF` (primary), Orange `#FF6A00` (accent)
+- Deep neutral `#0F0B2D`, background base `#09071D`
+- Inter typography (loaded from Google Fonts + system fallback)
+- One-color `Tipz.co` wordmark with an orange period
 
 ## Files
-- `index.html`
-- `styles.css`
-- `assets/logo-primary-dark-1600.png`
-- `assets/mark-dark-1024.png`
-- `assets/favicon.svg`
-- `assets/apple-touch-icon.png`
-- `assets/og-tipz-coming-soon.png`
+- `index.html` — the entire self-contained page (inline CSS + JS)
+- `assets/favicon.svg`, `assets/apple-touch-icon.png`
+- `assets/og-tipz-coming-soon.png` — Open Graph / social preview image
+- `assets/logo-primary-dark-1600.png`, `assets/mark-dark-1024.png` — brand assets
+- `CNAME` — apex domain `tipz.co`
 
 ## Deployment
-This package is static and has no runtime dependencies. Upload the folder contents to the web root. Before launch, verify HTTPS and the canonical root/www routing.
+Static, no build step. Served via GitHub Pages at the apex domain `tipz.co`.
+Before launch, set `KIT_FORM_ID` and verify HTTPS and canonical root/www routing.
