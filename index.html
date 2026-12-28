@@ -136,7 +136,7 @@
     .hero {
       align-self: center;
       display: grid;
-      grid-template-columns: 54% 46%;
+      grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
       align-items: center;
       gap: clamp(28px, 5vw, 72px);
       width: min(1080px, 100%);
@@ -311,6 +311,7 @@
     .fineprint {
       margin: clamp(9px, 1.4vh, 13px) 0 0;
       text-align: center;
+      text-wrap: balance;
       font-size: 11px;
       color: rgba(255,255,255,.75);
       letter-spacing: .01em;
