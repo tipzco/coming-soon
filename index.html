@@ -163,20 +163,14 @@
       animation: float 5.5s ease-in-out infinite;
     }
     .story-gem img { position: relative; display: block; width: 100%; height: 100%; }
-    /* Soft pulse behind the mark; the logo artwork itself has no effects */
-    .story-gem::before, .story-gem::after {
+    /* Thin ring emitting from behind the mark; the logo artwork itself has no effects */
+    .story-gem::after {
       content: "";
       position: absolute;
       inset: -36%;
+      border: 1px solid var(--tipz-orange);
       border-radius: 50%;
       pointer-events: none;
-    }
-    .story-gem::before {
-      background: radial-gradient(circle, rgba(108,0,255,.8) 0%, rgba(108,0,255,.42) 44%, transparent 70%);
-      animation: gemPulse 4s ease-in-out infinite;
-    }
-    .story-gem::after {
-      border: 1px solid rgba(255,255,255,.55);
       opacity: 0;
       animation: gemRing 4s ease-out infinite;
     }
@@ -378,12 +372,8 @@
       0%, 100% { box-shadow: 0 0 0 4px rgba(34,197,94,.10), 0 0 16px rgba(34,197,94,.6); opacity: 1; }
       50% { box-shadow: 0 0 0 7px rgba(34,197,94,.04), 0 0 22px rgba(34,197,94,.8); opacity: .85; }
     }
-    @keyframes gemPulse {
-      0%, 100% { transform: scale(.9); opacity: .55; }
-      50% { transform: scale(1.08); opacity: 1; }
-    }
     @keyframes gemRing {
-      0% { transform: scale(.62); opacity: 0; }
+      0% { transform: scale(.6); opacity: 0; }
       25% { opacity: .5; }
       100% { transform: scale(1.08); opacity: 0; }
     }
@@ -427,7 +417,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .story-gem, .story-gem::before, .story-gem::after, .status-dot { animation: none; }
+      .story-gem, .story-gem::after, .status-dot { animation: none; }
       .submit { transition: none; }
     }
   </style>
