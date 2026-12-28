@@ -26,15 +26,15 @@ from `main` at `tipz.co`, so merging to `main` publishes. Set `KIT_FORM_ID` in t
 
 ## Brand implementation
 - Approved Tip / Diamond mark from the brand files (`assets/mark-dark-1024.png`), never redrawn, no drop-shadow
-- Purple `#6C00FF` (primary), Orange `#FF6A00` (accent)
-- Deep neutral `#0F0B2D`, background base `#09071D`
+- Brand Standards v2.1: Galactic Purple `#35097F` (primary, background), Electric Purple `#6C00FF` (secondary accent), Orange `#FF6A00` (accent)
+- Midnight Purple `#240759` (dark surfaces, text on orange), Deep Neutral `#0F0B2D` (alternate)
 - Inter typography (loaded from Google Fonts + system fallback)
 - One-color `Tipz.co` wordmark with an orange period
 
 ## Files
 - `index.html` — the entire self-contained page (inline CSS + JS)
 - `assets/favicon.svg`, `assets/apple-touch-icon.png`
-- `assets/og-tipz-coming-soon.png` — Open Graph / social preview image
+- `assets/og-tipz-v2.1.png` — Open Graph / social preview image
 - `assets/logo-primary-dark-1600.png`, `assets/mark-dark-1024.png` — brand assets
 - `CNAME` — apex domain `tipz.co`
 

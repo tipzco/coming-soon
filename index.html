@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0F0B2D">
+  <meta name="theme-color" content="#35097F">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Tipz.co cuts through the noise so you can see the signal that moves things forward. Tell us what you're after and we'll take it from there.">
   <meta property="og:title" content="Tipz.co — Less noise. More clarity.">
   <meta property="og:description" content="Tipz.co cuts through the noise so you can see the signal that moves things forward. Tell us what you're after and we'll take it from there.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og-tipz-coming-soon.png">
+  <meta property="og:image" content="https://tipz.co/assets/og-tipz-v2.1.png">
   <title>Tipz.co — Less noise. More clarity.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -18,20 +18,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --tipz-purple: #6C00FF;
+      --tipz-purple: #35097F;      /* Galactic Purple: primary */
+      --tipz-electric: #6C00FF;    /* secondary accent */
+      --tipz-midnight: #240759;    /* text on light/orange, dark surfaces */
       --tipz-orange: #FF6A00;
-      --tipz-green: #22C55E;
       --tipz-white: #FFFFFF;
       --tipz-deep: #0F0B2D;
-      --tipz-deep-2: #09071D;
-      --tipz-muted: rgba(255,255,255,.62);
+      --tipz-muted: rgba(255,255,255,.8);
       --tipz-line: rgba(255,255,255,.09);
       --font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
     html, body { width: 100%; margin: 0; }
-    html { background: var(--tipz-deep-2); }
+    html { background: var(--tipz-midnight); }
 
     body {
       height: 100svh;
@@ -41,8 +41,8 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       background:
-        radial-gradient(circle at 50% 40%, rgba(108,0,255,.12), transparent 36%),
-        linear-gradient(155deg, #10092f 0%, #0b0821 52%, #080617 100%);
+        radial-gradient(circle at 50% 40%, rgba(108,0,255,.16), transparent 40%),
+        linear-gradient(155deg, var(--tipz-purple) 0%, var(--tipz-purple) 38%, var(--tipz-midnight) 100%);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -58,7 +58,7 @@
     .ambient-a {
       width: 40vw; height: 40vw;
       left: -14vw; top: -8vh;
-      background: rgba(108,0,255,.22);
+      background: rgba(108,0,255,.34);
     }
     .ambient-b {
       width: 32vw; height: 32vw;
@@ -105,7 +105,6 @@
       display: block;
       height: clamp(26px, 3.4vw, 34px);
       width: auto;
-      filter: drop-shadow(0 8px 20px rgba(108,0,255,.42));
     }
 
     /* ---------- Status pill ---------- */
@@ -127,8 +126,8 @@
     .status-dot {
       width: 7px; height: 7px;
       border-radius: 50%;
-      background: var(--tipz-green);
-      box-shadow: 0 0 0 4px rgba(34,197,94,.10), 0 0 16px rgba(34,197,94,.6);
+      background: var(--tipz-orange);
+      box-shadow: 0 0 0 4px rgba(255,106,0,.10), 0 0 16px rgba(255,106,0,.6);
       animation: pulseDot 2.4s ease-in-out infinite;
     }
 
@@ -147,7 +146,7 @@
     /* ---------- Left: brand story ---------- */
     .eyebrow {
       margin: 0 0 clamp(14px, 2vh, 20px);
-      color: rgba(255,255,255,.5);
+      color: rgba(255,255,255,.75);
       font-size: clamp(10px, .82vw, 12px);
       font-weight: 700;
       letter-spacing: .26em;
@@ -207,7 +206,7 @@
       font-size: 12.5px;
       font-weight: 400;
       line-height: 1.4;
-      color: rgba(255,255,255,.56);
+      color: rgba(255,255,255,.78);
     }
 
     .field { margin-bottom: clamp(10px, 1.4vh, 14px); }
@@ -217,16 +216,16 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: .04em;
-      color: rgba(255,255,255,.58);
+      color: rgba(255,255,255,.78);
       text-transform: uppercase;
     }
 
     .input {
       width: 100%;
       padding: 11px 13px;
-      border: 1px solid rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.24);
       border-radius: 12px;
-      background: rgba(8,6,23,.55);
+      background: rgba(15,11,45,.55);
       color: var(--tipz-white);
       font-family: var(--font);
       font-size: 14px;
@@ -236,13 +235,13 @@
       appearance: none;
       -webkit-appearance: none;
     }
-    .input::placeholder { color: rgba(255,255,255,.34); }
-    .input:hover { border-color: rgba(255,255,255,.2); }
+    .input::placeholder { color: rgba(255,255,255,.62); }
+    .input:hover { border-color: rgba(255,255,255,.4); }
     .input:focus {
       outline: none;
       border-color: var(--tipz-orange);
       box-shadow: 0 0 0 3px rgba(255,106,0,.22);
-      background: rgba(8,6,23,.72);
+      background: rgba(15,11,45,.72);
     }
 
     select.input {
@@ -252,7 +251,7 @@
       background-position: right 13px center;
       padding-right: 34px;
     }
-    select.input option { background: #0b0821; color: #fff; }
+    select.input option { background: #240759; color: #fff; }
 
     /* Conditional clarification field (revealed on "Something else") */
     .clarify-field {
@@ -280,12 +279,12 @@
       border: 0;
       border-radius: 12px;
       cursor: pointer;
-      color: #fff;
+      color: var(--tipz-midnight);
       font-family: var(--font);
       font-size: 15px;
       font-weight: 700;
       letter-spacing: -.01em;
-      background: linear-gradient(135deg, #FF7D1F 0%, #FF6A00 52%, #F25600 100%);
+      background: var(--tipz-orange);
       box-shadow: 0 14px 30px -10px rgba(255,106,0,.6), inset 0 1px 0 rgba(255,255,255,.28);
       transition: transform .14s ease, box-shadow .16s ease, filter .16s ease, opacity .16s ease;
     }
@@ -298,7 +297,7 @@
       margin: clamp(9px, 1.4vh, 13px) 0 0;
       text-align: center;
       font-size: 11px;
-      color: rgba(255,255,255,.44);
+      color: rgba(255,255,255,.75);
       letter-spacing: .01em;
     }
 
@@ -309,7 +308,7 @@
       border: 1px solid rgba(255,106,0,.4);
       border-radius: 10px;
       background: rgba(255,106,0,.08);
-      color: #ffd9bf;
+      color: var(--tipz-white);
       font-size: 12px;
       font-weight: 500;
     }
@@ -344,11 +343,11 @@
 
     /* ---------- Footer ---------- */
     .site-footer {
-      color: rgba(255,255,255,.42);
+      color: rgba(255,255,255,.75);
       font-size: 11px;
       letter-spacing: .04em;
     }
-    .footer-note { color: rgba(255,255,255,.3); }
+    .footer-note { color: rgba(255,255,255,.75); }
 
     /* ---------- Animations ---------- */
     @keyframes float {
@@ -356,8 +355,8 @@
       50% { transform: translateY(-7px); }
     }
     @keyframes pulseDot {
-      0%, 100% { box-shadow: 0 0 0 4px rgba(34,197,94,.10), 0 0 16px rgba(34,197,94,.6); opacity: 1; }
-      50% { box-shadow: 0 0 0 7px rgba(34,197,94,.04), 0 0 22px rgba(34,197,94,.8); opacity: .85; }
+      0%, 100% { box-shadow: 0 0 0 4px rgba(255,106,0,.10), 0 0 16px rgba(255,106,0,.6); opacity: 1; }
+      50% { box-shadow: 0 0 0 7px rgba(255,106,0,.04), 0 0 22px rgba(255,106,0,.8); opacity: .85; }
     }
 
     /* ---------- Responsive ---------- */
