@@ -26,8 +26,9 @@ from `main` at `tipz.co`, so merging to `main` publishes. Set `KIT_FORM_ID` in t
 
 ## Brand implementation
 - Approved Tip / Diamond mark from the brand files (`assets/mark-dark-1024.png`), never redrawn, no drop-shadow
-- Brand Standards v2.1: Galactic Purple `#35097F` (primary, background glow and icons), Electric Purple `#6C00FF` (secondary accent), Orange `#FF6A00` (accent)
-- Midnight Purple `#240759` fading to Deep Neutral `#0F0B2D` (page background); Midnight Purple text on orange
+- Brand Standards v2.1: Deep Neutral `#0F0B2D` fading toward Black (page background), Electric Purple `#6C00FF` (glow), Orange `#FF6A00` (accent, button, ring)
+- Galactic Purple `#35097F` (icons), Midnight Purple `#240759` (text on orange)
+- Green `#22C55E` for the "Now live" dot only (Ken, 2026-12-28)
 - Inter typography (loaded from Google Fonts + system fallback)
 - One-color `Tipz.co` wordmark with an orange period
 
