@@ -168,9 +168,9 @@
       content: "";
       position: absolute;
       inset: -36%;
-      border: 2px solid var(--tipz-orange);
+      border: 1px solid var(--tipz-orange);
       border-radius: 50%;
-      filter: blur(2px);
+      filter: blur(1px);
       pointer-events: none;
       opacity: 0;
       animation: gemRing 4s ease-out infinite;
@@ -375,8 +375,8 @@
     }
     @keyframes gemRing {
       0% { transform: scale(.6); opacity: 0; }
-      25% { opacity: .45; }
-      100% { transform: scale(1.08); opacity: 0; }
+      12% { opacity: .45; }
+      50%, 100% { transform: scale(1.08); opacity: 0; }
     }
 
     /* ---------- Responsive ---------- */
