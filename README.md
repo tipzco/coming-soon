@@ -34,7 +34,7 @@ from `main` at `tipz.co`, so merging to `main` publishes. Set `KIT_FORM_ID` in t
 
 ## Files
 - `index.html` — the entire self-contained page (inline CSS + JS)
-- `assets/favicon.svg`, `assets/apple-touch-icon.png`
+- `assets/favicon-v2.svg`, `assets/favicon-32.png`, `favicon.ico` (mark on Deep Neutral, aligned to a 16 px grid), `assets/apple-touch-icon.png`
 - `assets/og-tipz-v2.1.png` — Open Graph / social preview image
 - `assets/logo-primary-dark-1600.png`, `assets/mark-dark-1024.png` — brand assets
 - `CNAME` — apex domain `tipz.co`
