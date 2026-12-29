@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick survey for studio owners | Tipz.co</title>
+  <meta name="description" content="9 quick questions for recording, podcast, photo and video studio owners. Takes about 2 minutes.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0F0B2D">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://tipz.co/survey/">
+  <meta property="og:title" content="Quick survey for studio owners">
+  <meta property="og:description" content="9 quick questions, about 2 minutes. Help Tipz.co learn what costs studios time and money.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tipz.co/survey/">
+  <meta property="og:image" content="https://tipz.co/assets/og-tipz-v2.1.png">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/favicon-v2.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Tipz.co Brand Standards v2.1 */
+    :root {
+      --purple: #35097F; --electric: #6C00FF; --midnight: #240759;
+      --orange: #FF6A00; --deep: #0F0B2D; --white: #FFFFFF;
+      --soft: rgba(255,255,255,.8); --line: rgba(255,255,255,.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--deep); color: var(--white); color-scheme: dark;
+      font: 400 16px/1.5 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(640px, 100%); margin: 0 auto; padding: 24px 18px 48px; }
+    .brand img { display: block; height: 32px; width: auto; }
+    .brand { display: inline-block; padding: 6px 0; }
+    h1 { margin: 36px 0 12px; font-size: clamp(32px, 8vw, 46px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+    .intro { margin: 0 0 8px; color: var(--soft); }
+    fieldset, .q { border: 0; margin: 36px 0 0; padding: 0; min-width: 0; }
+    legend, .q > label { display: block; padding: 0; margin: 0 0 12px; font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
+    .hint { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--soft); }
+    .opts { display: grid; gap: 8px; }
+    .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+    .opt:hover { border-color: rgba(255,255,255,.5); }
+    .opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--electric); }
+    .opt:has(input:checked) { background: var(--purple); border-color: var(--white); font-weight: 600; }
+    .opt:has(input:focus-visible), .text:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+    .text { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--white); font: inherit; }
+    textarea.text { min-height: 104px; resize: vertical; }
+    .btn { display: inline-block; width: 100%; margin-top: 32px; padding: 15px 18px; border: 0; border-radius: 12px; background: var(--orange); color: var(--midnight); font: 700 17px/1.2 Inter, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+    .btn:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+    .btn:disabled { opacity: .7; cursor: default; }
+    .fine { margin: 14px 0 0; font-size: 14px; color: var(--soft); }
+    .error { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--orange); border-radius: 12px; }
+    .trap { position: absolute; left: -9999px; }
+    [hidden] { display: none !important; }
+    #thanks { padding-top: 40px; }
+    #thanks img { width: 56px; height: 56px; }
+    footer { margin-top: 48px; font-size: 14px; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a class="brand" href="https://tipz.co/" aria-label="Tipz.co home"><img src="/assets/logo-primary-dark-1600.png" alt="Tipz.co"></a></header>
+    <main>
+      <form id="survey" novalidate>
+        <h1>Quick survey for studio owners</h1>
+        <p class="intro">9 quick questions, about 2 minutes. Tipz.co is learning what costs studios time and money, so we can build the right help.</p>
+        <p class="intro">Your answers stay inside Tipz.co, and we never publish your name or your studio's name. Skip anything you'd rather not answer.</p>
+        <div id="questions"></div>
+        <div class="q">
+          <label for="one-thing">If one thing in your studio ran itself next month, what would you pick?</label>
+          <textarea class="text" id="one-thing" maxlength="1000"></textarea>
+        </div>
+        <div class="q">
+          <label for="email">Open to a 15-minute chat? (optional) <span class="hint">Leave your email and we'll set it up. Chat or not, we'll send you 10% off one session or build as a thank-you for taking this survey.</span></label>
+          <input class="text" id="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="200">
+        </div>
+        <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="send" type="submit">Send my answers</button>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+      <section id="thanks" tabindex="-1" hidden>
+        <img src="/assets/mark-dark-1024.png" alt="">
+        <h1>Thank you. That helps.</h1>
+        <p class="intro">Your answers will shape what we build for studios. If you left your email, we'll send your 10% discount and reach out about a chat.</p>
+        <a class="btn" href="https://tipz.co/">See what Tipz.co does</a>
+      </section>
+    </main>
+    <footer>© 2026 Tipz.co</footer>
+  </div>
+  <script>
+  {
+    // Address of the published Google Form, ending in /formResponse.
+    // Empty = review mode: shows the thank-you and sends nothing.
+    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd27aw-daU2UeLe2Naf3Owz28ltnuJgfm3uP1yYMoa616j67g/formResponse";
+    const ENTRY = { oneThing: "1856857776", email: "1523950327" };
+    const QUESTIONS = [
+      ["522690339", "What kind of studio do you run?", ["Recording or music", "Podcast", "Photo", "Video", "A mix of these"]],
+      ["1482018909", "Where is your studio?", ["Metro Detroit", "Elsewhere in Michigan", "Another state", "Outside the U.S."]],
+      ["994648898", "How many people work there, including you?", ["Just me", "2 to 3", "4 to 9", "10 or more"]],
+      ["928563031", "In the last 30 days, how many sessions did you lose to no-shows or late cancellations?", ["None", "1 to 2", "3 to 5", "6 or more", "Not sure"]],
+      ["2068503386", "About how much does one lost session cost you?", ["Under $100", "$100 to $249", "$250 to $499", "$500 or more", "Not sure"]],
+      ["1210300464", "How do clients book and pay you today?", ["Calls, texts or DMs", "Online booking page", "Deposit before the session", "Payment after the session", "A marketplace like Peerspace or Giggster", "Studio software"], true],
+      ["989807338", "Outside of sessions, what takes the most time?", ["Answering messages and booking", "Chasing deposits or payments", "Editing", "Sending files", "Getting reviews and repeat clients", "Posting on social media"]],
+      ["1196703560", "What do you pay each month for booking, payment, and automation tools?", ["$0", "Under $50", "$50 to $149", "$150 to $299", "$300 or more", "Not sure"]]
+    ];
+    const $ = id => document.getElementById(id);
+
+    $("questions").innerHTML = QUESTIONS.map(([id, text, opts, many]) =>
+      `<fieldset><legend>${text}${many ? '<span class="hint">Pick all that apply.</span>' : ""}</legend><div class="opts">` +
+      opts.map((o, i) => `<label class="opt" for="q${id}-${i}"><input type="${many ? "checkbox" : "radio"}" id="q${id}-${i}" name="entry.${id}" value="${o}"><span>${o}</span></label>`).join("") +
+      "</div></fieldset>").join("");
+
+    const fail = msg => { $("error").textContent = msg; $("error").hidden = false; };
+
+    $("survey").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("error").hidden = true;
+      const data = new URLSearchParams();
+      document.querySelectorAll("#questions input:checked").forEach(i => data.append(i.name, i.value));
+      const pick = $("one-thing").value.trim(), email = $("email").value.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("That email doesn't look right. Fix it or leave it blank."); $("email").focus(); return; }
+      if (pick) data.append("entry." + ENTRY.oneThing, pick);
+      if (email) data.append("entry." + ENTRY.email, email);
+      if (![...data].length) { fail("Answer at least one question before you send."); return; }
+      $("send").disabled = true; $("send").textContent = "Sending…";
+      try {
+        // Google's reply can't be read from here, so delivery is confirmed in the form's Responses tab.
+        if (FORM_URL && !$("website").value) await fetch(FORM_URL, { method: "POST", mode: "no-cors", body: data });
+        $("survey").hidden = true; $("thanks").hidden = false; $("thanks").focus(); scrollTo(0, 0);
+      } catch {
+        $("send").disabled = false; $("send").textContent = "Send my answers";
+        fail("That didn't send. Check your connection and try again. Your answers are still here.");
+      }
+    });
+  }
+  </script>
+</body>
+</html>

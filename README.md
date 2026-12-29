@@ -38,6 +38,7 @@ from `main` at `tipz.co`, so merging to `main` publishes. Set `KIT_FORM_ID` in t
 - `assets/og-tipz-v2.1.png` — Open Graph / social preview image
 - `assets/logo-primary-dark-1600.png`, `assets/mark-dark-1024.png` — brand assets
 - `CNAME` — apex domain `tipz.co`
+- `survey/index.html` — studio owner survey at `tipz.co/survey/` (noindex). Answers go to the Google Form "Tipz.co Studio Owner Survey" through `FORM_URL`; if you change a question in the form, match its text and entry ID here
 
 ## Deployment
 Static, no build step. Served via GitHub Pages at the apex domain `tipz.co`.
