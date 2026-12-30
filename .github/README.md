@@ -1,0 +1,1 @@
+Site is offline as of 2026-12-30, by Ken's decision. The last live version is on the branch `saved/live-site-2026-12-30`. Do not remove CNAME: it keeps the domain attached. Restore only on Ken's typed yes.
