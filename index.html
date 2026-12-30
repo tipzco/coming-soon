@@ -252,11 +252,11 @@
       -webkit-appearance: none;
     }
     .input::placeholder { color: rgba(255,255,255,.62); }
-    .input:hover { border-color: rgba(255,255,255,.4); }
+    .input:hover:not(:focus) { border-color: rgba(255,255,255,.4); }
     .input:focus {
       outline: none;
-      border-color: var(--tipz-orange);
-      box-shadow: 0 0 0 3px rgba(255,106,0,.22);
+      border-color: var(--tipz-electric);
+      box-shadow: 0 0 0 1px var(--tipz-electric), 0 0 0 5px rgba(108,0,255,.4);
       background: rgba(15,11,45,.72);
     }
 
@@ -281,6 +281,8 @@
     .clarify-field.show {
       margin-bottom: clamp(10px, 1.4vh, 14px);
       max-height: 110px;
+      margin-inline: -6px;
+      padding: 0 6px 6px;
       opacity: 1;
       transform: translateY(0);
     }
@@ -306,7 +308,7 @@
     }
     .submit:hover { transform: translateY(-1px); filter: brightness(1.05); }
     .submit:active { transform: translateY(0); }
-    .submit:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,106,0,.3), 0 14px 30px -10px rgba(255,106,0,.6); }
+    .submit:focus-visible { outline: 3px solid var(--tipz-white); outline-offset: 3px; }
     .submit:disabled { opacity: .7; cursor: default; transform: none; }
 
     .fineprint {
