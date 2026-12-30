@@ -269,6 +269,39 @@
     }
     select.input option { background: #240759; color: #fff; }
 
+    /* Browsers that can style the open menu use brand colors instead of the
+       computer's own highlight. Others keep their built-in menu. */
+    @supports (appearance: base-select) {
+      select.input, select.input::picker(select) { appearance: base-select; }
+      select.input::picker-icon { display: none; }
+      select.input::picker(select) {
+        margin-top: 6px;
+        padding: 6px;
+        border: 1px solid rgba(255,255,255,.24);
+        border-radius: 12px;
+        background: var(--tipz-midnight);
+        color: var(--tipz-white);
+        box-shadow: 0 24px 50px -18px rgba(0,0,0,.8);
+      }
+      select.input option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--tipz-white);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      select.input option:disabled { display: none; }
+      select.input option:focus { outline: none; }
+      /* One highlight at a time: the mouse wins, then the keyboard */
+      select.input option:hover,
+      select.input:not(:has(option:hover)) option:focus { background: var(--tipz-electric); }
+    }
+
     /* Conditional clarification field (revealed on "Something else") */
     .clarify-field {
       margin-bottom: 0;
