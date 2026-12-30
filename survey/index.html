@@ -21,75 +21,158 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Tipz.co Brand Standards v2.1 */
+    /* Same look as the homepage (../index.html): keep the two in step. Brand Standards v2.1 */
     :root {
-      --purple: #35097F; --electric: #6C00FF; --midnight: #240759;
-      --orange: #FF6A00; --deep: #0F0B2D; --white: #FFFFFF;
-      --soft: rgba(255,255,255,.8); --line: rgba(255,255,255,.24);
+      --tipz-purple: #35097F; --tipz-electric: #6C00FF; --tipz-midnight: #240759;
+      --tipz-orange: #FF6A00; --tipz-white: #FFFFFF; --tipz-deep: #0F0B2D;
+      --tipz-muted: rgba(255,255,255,.8);
+      --font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; background: var(--deep); color: var(--white); color-scheme: dark;
-      font: 400 16px/1.5 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { width: min(640px, 100%); margin: 0 auto; padding: 24px 18px 48px; }
-    .brand img { display: block; height: 32px; width: auto; }
-    .brand { display: inline-block; padding: 6px 0; }
-    h1 { margin: 36px 0 12px; font-size: clamp(32px, 8vw, 46px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
-    .intro { margin: 0 0 8px; color: var(--soft); }
-    fieldset, .q { border: 0; margin: 36px 0 0; padding: 0; min-width: 0; }
-    legend, .q > label { display: block; padding: 0; margin: 0 0 12px; font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
-    .hint { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--soft); }
-    .opts { display: grid; gap: 8px; }
-    .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
-    .opt:hover { border-color: rgba(255,255,255,.5); }
-    .opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--electric); }
-    .opt:has(input:checked) { background: var(--purple); border-color: var(--white); font-weight: 600; }
-    .opt:has(input:focus-visible), .text:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
-    .text { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--white); font: inherit; }
-    textarea.text { min-height: 104px; resize: vertical; }
-    .btn { display: inline-block; width: 100%; margin-top: 32px; padding: 15px 18px; border: 0; border-radius: 12px; background: var(--orange); color: var(--midnight); font: 700 17px/1.2 Inter, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
-    .btn:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
-    .btn:disabled { opacity: .7; cursor: default; }
-    .fine { margin: 14px 0 0; font-size: 14px; color: var(--soft); }
-    .error { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--orange); border-radius: 12px; }
-    .trap { position: absolute; left: -9999px; }
+    html { background: var(--tipz-deep); }
+    body { margin: 0; color: var(--tipz-white); color-scheme: dark; font: 400 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    a { color: inherit; text-decoration: none; }
     [hidden] { display: none !important; }
-    #thanks { padding-top: 40px; }
-    #thanks img { width: 56px; height: 56px; }
-    footer { margin-top: 48px; font-size: 14px; color: var(--soft); }
+
+    /* Background layers */
+    .backdrop, .ambient, .grid, .grain { position: fixed; pointer-events: none; }
+    .backdrop, .grid, .grain { inset: 0; }
+    .backdrop { background: radial-gradient(circle at 50% 40%, rgba(108,0,255,.12), transparent 36%), linear-gradient(155deg, var(--tipz-deep) 0%, #000 200%); }
+    .ambient { border-radius: 50%; filter: blur(70px); }
+    .ambient-a { width: 40vw; height: 40vw; left: -14vw; top: -8vh; background: rgba(108,0,255,.22); }
+    .ambient-b { width: 32vw; height: 32vw; right: -12vw; bottom: -10vh; background: rgba(255,106,0,.10); }
+    .grid {
+      opacity: .22; background-size: 56px 56px;
+      background-image: linear-gradient(rgba(255,255,255,.027) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.027) 1px, transparent 1px);
+      -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 72%); mask-image: radial-gradient(circle at center, #000 0%, transparent 72%);
+    }
+    .grain { opacity: .03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+
+    /* Shell */
+    .shell { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(16px, 3vh, 34px) clamp(20px, 5vw, 76px) clamp(14px, 2.4vh, 30px); }
+    .site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; border-radius: 6px; }
+    .brand img { display: block; height: clamp(26px, 3.4vw, 34px); width: auto; }
+    .status { padding: 8px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; color: rgba(255,255,255,.74); font-size: 10.5px; line-height: 1.4; font-weight: 700; letter-spacing: .17em; background: rgba(255,255,255,.04); }
+    .hero { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: start; gap: clamp(28px, 5vw, 72px); width: min(1080px, 100%); margin: 0 auto; padding: clamp(36px, 9vh, 88px) 0 clamp(40px, 8vh, 72px); }
+
+    /* Left: story, stays in view on wide screens */
+    .story { position: sticky; top: clamp(36px, 9vh, 88px); }
+    .story-gem { position: relative; display: block; width: clamp(44px, 5vw, 58px); height: clamp(44px, 5vw, 58px); margin: 0 0 clamp(16px, 2.4vh, 24px); animation: float 5.5s ease-in-out infinite; }
+    .story-gem img { display: block; width: 100%; height: 100%; }
+    .story-gem::after { content: ""; position: absolute; inset: -14%; border: .5px solid var(--tipz-orange); border-radius: 50%; filter: blur(.4px); opacity: 0; animation: gemRing 4s ease-out infinite; }
+    .eyebrow { margin: 0 0 clamp(14px, 2vh, 20px); color: rgba(255,255,255,.75); font-size: clamp(10px, .82vw, 12px); font-weight: 700; letter-spacing: .26em; }
+    .eyebrow i { color: var(--tipz-orange); font-style: normal; padding: 0 .35em; }
+    h1 { margin: 0; font-size: clamp(38px, 4.6vw, 62px); line-height: .96; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+    .dot { color: var(--tipz-orange); }
+    .subhead { margin: clamp(14px, 2.2vh, 22px) 0 0; max-width: 42ch; color: var(--tipz-muted); font-size: clamp(14px, 1.15vw, 16px); }
+
+    /* Right: survey card */
+    .card { border: 1px solid rgba(255,255,255,.1); border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); box-shadow: 0 30px 70px -28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.06); padding: clamp(20px, 2.4vw, 32px); }
+    fieldset, .q { border: 0; margin: 0 0 32px; padding: 0; min-width: 0; }
+    legend, .q > label { display: block; padding: 0; margin: 0 0 11px; font-size: 16px; line-height: 1.35; font-weight: 700; letter-spacing: -.015em; }
+    .hint { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.78); }
+    .opts { display: grid; gap: 8px; }
+    .opt { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 9px 13px; border: 1px solid rgba(255,255,255,.24); border-radius: 12px; background: rgba(15,11,45,.55); font-size: 15px; line-height: 1.35; font-weight: 500; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+    .opt:hover { border-color: rgba(255,255,255,.4); }
+    .opt input { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-content: center; width: 18px; height: 18px; margin: 0; border: 1.5px solid rgba(255,255,255,.6); border-radius: 50%; cursor: pointer; }
+    .opt input[type=checkbox] { border-radius: 5px; }
+    .opt input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+    .opt input[type=checkbox]::before { width: 10px; height: 10px; border-radius: 0; clip-path: polygon(14% 44%, 0 60%, 40% 96%, 100% 18%, 84% 4%, 38% 66%); }
+    .opt input:checked { border-color: var(--tipz-orange); background: var(--tipz-orange); }
+    .opt input:checked::before { background: var(--tipz-midnight); }
+    .opt:has(input:checked) { background: var(--tipz-purple); border-color: var(--tipz-orange); }
+    .opt:has(input:focus-visible), .input:focus { outline: none; border-color: var(--tipz-orange); box-shadow: 0 0 0 3px rgba(255,106,0,.5); }
+    .opt input:focus-visible { outline: none; }
+    .input { width: 100%; padding: 12px 13px; border: 1px solid rgba(255,255,255,.24); border-radius: 12px; background: rgba(15,11,45,.55); color: var(--tipz-white); font: 500 16px/1.4 var(--font); -webkit-appearance: none; appearance: none; }
+    .input::placeholder { color: rgba(255,255,255,.62); }
+    .input:hover { border-color: rgba(255,255,255,.4); }
+    textarea.input { display: block; min-height: 96px; resize: vertical; }
+    .submit { display: block; width: 100%; padding: 14px 16px; border: 0; border-radius: 12px; cursor: pointer; color: var(--tipz-midnight); font: 700 15px/1.3 var(--font); letter-spacing: -.01em; text-align: center; background: var(--tipz-orange); box-shadow: 0 14px 30px -10px rgba(255,106,0,.6), inset 0 1px 0 rgba(255,255,255,.28); transition: transform .14s ease, filter .16s ease; }
+    .submit:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .submit:focus-visible, .brand:focus-visible { outline: 3px solid var(--tipz-white); outline-offset: 3px; }
+    .submit:disabled { opacity: .7; cursor: default; transform: none; }
+    .form-error { margin: 14px 0 0; padding: 10px 13px; border: 1px solid rgba(255,106,0,.4); border-radius: 10px; background: rgba(255,106,0,.08); font-size: 14px; font-weight: 500; }
+    .trap { position: absolute; left: -9999px; }
+
+    /* Thank-you, same as the homepage's */
+    .success { text-align: center; padding: clamp(10px, 3vh, 28px) 4px; outline: none; }
+    .success img { display: block; width: 52px; height: 52px; margin: 0 auto 16px; }
+    .success h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -.025em; }
+    .success p { margin: 0 auto 24px; max-width: 38ch; color: var(--tipz-muted); font-size: 15px; }
+    .site-footer { color: rgba(255,255,255,.75); font-size: 11px; letter-spacing: .04em; }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes gemRing { 0% { transform: scale(.7); opacity: 0; } 8% { opacity: .45; } 28%, 100% { transform: scale(1.08); opacity: 0; } }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; max-width: 520px; padding-top: 40px; }
+      .story { position: static; }
+      .story-gem { display: none; }
+      .eyebrow { margin-bottom: 12px; }
+      h1 { font-size: clamp(34px, 10vw, 52px); }
+      .subhead { max-width: none; }
+    }
+    @media (max-width: 480px) {
+      .shell { padding-left: 18px; padding-right: 18px; }
+      .status { padding: 7px 10px; font-size: 9.5px; letter-spacing: .14em; }
+      .card { padding: 20px 16px; }
+      .footer-note { display: none; }
+    }
+    @media (max-height: 640px) and (min-width: 861px) { .story { position: static; } }
+    @media (prefers-reduced-motion: reduce) { .story-gem, .story-gem::after { animation: none; } .submit, .opt { transition: none; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header><a class="brand" href="https://tipz.co/" aria-label="Tipz.co home"><img src="/assets/logo-primary-dark-1600.png" alt="Tipz.co"></a></header>
-    <main>
-      <form id="survey" novalidate>
-        <h1>Quick survey for studio owners</h1>
-        <p class="intro">9 quick questions, about 2 minutes. Tipz.co is learning what costs studios time and money, so we can build the right help.</p>
-        <p class="intro">Your answers stay inside Tipz.co, and we never publish your name or your studio's name. Skip anything you'd rather not answer.</p>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="https://tipz.co/" aria-label="Tipz.co home"><img src="/assets/logo-primary-dark-1600.png" alt="Tipz.co"></a>
+      <div class="status">2 MINUTES</div>
+    </header>
+
+    <main class="hero">
+      <div class="story">
+        <span class="story-gem" aria-hidden="true"><img src="/assets/mark-dark-1024.png" alt="" width="1024" height="1024"></span>
+        <p class="eyebrow">STUDIO OWNERS <i>·</i> SURVEY</p>
+        <h1>Quick survey for studio owners<span class="dot">.</span></h1>
+        <p class="subhead">9 quick questions, about 2 minutes. Tipz.co is learning what costs studios time and money, so we can build the right help.</p>
+        <p class="subhead">Your answers stay inside Tipz.co, and we never publish your name or your studio's name. Skip anything you'd rather not answer.</p>
+      </div>
+
+      <div class="card">
+        <form id="survey" novalidate>
         <div id="questions"></div>
         <div class="q">
           <label for="one-thing">If one thing in your studio ran itself next month, what would you pick?</label>
-          <textarea class="text" id="one-thing" maxlength="1000"></textarea>
+          <textarea class="input" id="one-thing" maxlength="1000"></textarea>
         </div>
         <div class="q">
           <label for="email">Open to a 15-minute chat? (optional) <span class="hint">Leave your email and we'll set it up. Chat or not, we'll send you 10% off one session or build as a thank-you for taking this survey.</span></label>
-          <input class="text" id="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="200">
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="200">
         </div>
         <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" id="send" type="submit">Send my answers</button>
-        <p class="error" id="error" role="alert" hidden></p>
-      </form>
-      <section id="thanks" tabindex="-1" hidden>
-        <img src="/assets/mark-dark-1024.png" alt="">
-        <h1>Thank you. That helps.</h1>
-        <p class="intro">Your answers will shape what we build for studios. If you left your email, we'll send your 10% discount and reach out about a chat.</p>
-        <a class="btn" href="https://tipz.co/">See what Tipz.co does</a>
-      </section>
+        <button class="submit" id="send" type="submit">Send my answers →</button>
+        <p class="form-error" id="error" role="alert" hidden></p>
+        </form>
+        <section class="success" id="thanks" tabindex="-1" hidden>
+          <img src="/assets/mark-dark-1024.png" alt="">
+          <h2>Thank you. That helps.</h2>
+          <p>Your answers will shape what we build for studios. If you left your email, we'll send your 10% discount and reach out about a chat.</p>
+          <a class="submit" href="https://tipz.co/">See what Tipz.co does →</a>
+        </section>
+      </div>
     </main>
-    <footer>© 2026 Tipz.co</footer>
+
+    <footer class="site-footer">
+      <span>© 2026 Tipz.co</span>
+      <span class="footer-note">Built for better decisions.</span>
+    </footer>
   </div>
   <script>
   {
@@ -130,9 +213,10 @@
       try {
         // Google's reply can't be read from here, so delivery is confirmed in the form's Responses tab.
         if (FORM_URL && !$("website").value) await fetch(FORM_URL, { method: "POST", mode: "no-cors", body: data });
+        document.querySelectorAll(".subhead").forEach(p => p.hidden = true);
         $("survey").hidden = true; $("thanks").hidden = false; $("thanks").focus(); scrollTo(0, 0);
       } catch {
-        $("send").disabled = false; $("send").textContent = "Send my answers";
+        $("send").disabled = false; $("send").textContent = "Send my answers →";
         fail("That didn't send. Check your connection and try again. Your answers are still here.");
       }
     });
