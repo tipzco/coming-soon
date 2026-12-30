@@ -79,10 +79,11 @@
     .opt input[type=checkbox] { border-radius: 5px; }
     .opt input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
     .opt input[type=checkbox]::before { width: 10px; height: 10px; border-radius: 0; clip-path: polygon(14% 44%, 0 60%, 40% 96%, 100% 18%, 84% 4%, 38% 66%); }
-    .opt input:checked { border-color: var(--tipz-orange); background: var(--tipz-orange); }
-    .opt input:checked::before { background: var(--tipz-midnight); }
-    .opt:has(input:checked) { background: var(--tipz-purple); border-color: var(--tipz-orange); }
-    .opt:has(input:focus-visible), .input:focus { outline: none; border-color: var(--tipz-orange); box-shadow: 0 0 0 3px rgba(255,106,0,.5); }
+    .opt input:checked { border-color: var(--tipz-electric); background: var(--tipz-electric); }
+    .opt input:checked::before { background: var(--tipz-white); }
+    .opt:has(input:checked) { background: var(--tipz-purple); border-color: var(--tipz-electric); box-shadow: 0 0 0 1px var(--tipz-electric); }
+    .opt:has(input:focus-visible) { outline: 2px solid var(--tipz-white); outline-offset: 3px; }
+    .input:focus { outline: none; border-color: var(--tipz-orange); box-shadow: 0 0 0 3px rgba(255,106,0,.5); }
     .opt input:focus-visible { outline: none; }
     .input { width: 100%; padding: 12px 13px; border: 1px solid rgba(255,255,255,.24); border-radius: 12px; background: rgba(15,11,45,.55); color: var(--tipz-white); font: 500 16px/1.4 var(--font); -webkit-appearance: none; appearance: none; }
     .input::placeholder { color: rgba(255,255,255,.62); }
